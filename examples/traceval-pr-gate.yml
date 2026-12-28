@@ -1,0 +1,30 @@
+name: traceval-pr-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - name: Evaluate candidate trajectories
+        run: |
+          uv run traceval run \
+            --cases evals/cases.jsonl \
+            --traces evals/candidate_traces.jsonl \
+            --suite-name candidate \
+            --out out/candidate_report.json
+      - name: Fail PR on regression vs. baseline
+        run: |
+          uv run traceval diff \
+            --baseline evals/baseline_report.json \
+            --candidate out/candidate_report.json \
+            --max-pass-drop 0.05 \
+            --max-score-drop 0.05 \
+            --max-cost-pct 20.0
