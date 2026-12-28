@@ -1,5 +1,9 @@
 # traceval
 
+[![CI](https://github.com/marisimondelossantos/traceval/actions/workflows/ci.yml/badge.svg)](https://github.com/marisimondelossantos/traceval/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 CI-native evaluation, adversarial red-teaming, judge calibration, and SFT/DPO dataset export engine for multi-step, tool-calling AI agents.
 
 ## Pipeline
