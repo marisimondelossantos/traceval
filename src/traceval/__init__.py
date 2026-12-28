@@ -1,5 +1,7 @@
 """traceval: CI-native agent trajectory evals, red-teaming, judge calibration, and SFT/DPO."""
 
+__version__ = "0.1.0"
+
 from traceval.export import export_dpo_jsonl, export_sft_jsonl
 from traceval.graders import (
     JudgeBackend,
@@ -40,6 +42,7 @@ __all__ = [
     "StepTrace",
     "SuiteReport",
     "ToolCall",
+    "__version__",
     "calibrate_judge",
     "compare_reports",
     "evaluate_probe",

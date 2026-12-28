@@ -5,9 +5,18 @@ from pathlib import Path
 
 import pytest
 
+import traceval
 from traceval.cli import main
 from traceval.runner import save_traces_jsonl
 from traceval.samples import GOLDEN_CASES, hardened_agent, naive_agent
+
+
+def test_cli_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
+    assert traceval.__version__ == "0.1.0"
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert "traceval 0.1.0" in capsys.readouterr().out
 
 
 def test_cli_demo_redteam_run_diff_and_export(
