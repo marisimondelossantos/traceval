@@ -7,6 +7,7 @@ import json
 from collections.abc import Sequence
 from pathlib import Path
 
+from traceval import __version__
 from traceval.export import export_dpo_jsonl, export_sft_jsonl
 from traceval.redteam import run_redteam_suite
 from traceval.runner import (
@@ -27,6 +28,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="traceval",
         description="CI-native agent trajectory evals, red-teaming, and SFT/DPO export.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
